@@ -55,6 +55,8 @@ GitHub page: [Praat · GitHub](https://github.com/praat/praat.github.io)
   
   * [whisper.cpp](https://praat.org/manual/whisper_cpp.html)  Using Whisper speech recognition natively in Praat
   
+  * [**Integrating automatic speech recognition into Praat**](https://www.fon.hum.uva.nl/archive/2026/2026-ifapub145-AnastasiaShchupak.pdf),by *Anastasia Shchupak*, IFApub-145, Technical report, Research Master’s Programme Brain and Cognitive Sciences, University of Amsterdam
+  
   * [Speech recognition](https://praat.org/manual/Speech_recognition.html) 
   
   * [Transcription with whisper.cpp](https://praat.org/manual/transcription_with_whisper_cpp.html)    
