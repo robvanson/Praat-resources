@@ -1,23 +1,5 @@
-#    Transcribe_Speech_Form is a praat script to run speech transcription
-#    on recordings and outpust the resulting text in several formats.
-#    Copyright (C) 2026  R.J.J.H. van Son
-#
-#    This program is free software: you can redistribute it and/or modify
-#    it under the terms of the GNU Affero General Public License as
-#    published by the Free Software Foundation, either version 3 of the
-#    License, or (at your option) any later version.
-#
-#    This program is distributed in the hope that it will be useful,
-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#    GNU Affero General Public License for more details.
-#
-#    You should have received a copy of the GNU Affero General Public License
-#    along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
 clearinfo
 
-# Read available ASR models.
 modelList$# = fileNames$#(preferencesDirectory$+"/models/whispercpp/*")
 
 form: "Transcribe a speech recording directly to text"
@@ -32,7 +14,7 @@ form: "Transcribe a speech recording directly to text"
 		sentence: "Choose a model:", "(keep empty to select a model)"
 		
 		comment: "                 Transcribe a single file (checked) or all files in a folder (unchecked)"
-		boolean: "Transcribe single file", 1
+		boolean: "Transcribe single file", 0
 		sentence: "Input recording or folder", "(keep empty to select a file or folder)"
 		sentence: "Output folder", "(keep empty to select a folder)"
 		
@@ -55,7 +37,7 @@ choose_a_model$ = replace_regex$(choose_a_model$, "\s*\(keep empty to select a m
 if not index_regex(choose_a_model$, "\S")
 
 	modelChoice$ = ""
-	writeInfoLine: "Available models. Select one"
+	appendInfoLine: "Available models:"
 	for .s to size (modelList$#)
 		modelChoice$ = modelChoice$ + string$(.s) + ": " + modelList$#[.s] + "; "
 		appendInfoLine: string$(.s) + ": " + modelList$#[.s]
@@ -88,6 +70,9 @@ if transcribe_single_file
 		pauseScript: "Open the recording audio to be transcribed"
 		audioName$ = chooseReadFile$: "Open a speech file"
 		recordingList$# = {audioName$}
+		appendInfoLine: "Chosen Input:"
+		appendInfoLine: recordingList$#[1]
+
 	endif
 else
 	if index_regex(input_recording_or_folder$, "\S")
@@ -112,6 +97,7 @@ if index_regex(recordingList$#[1], "\S")
 		output_folder$ = chooseFolder$( "Choose an output folder for the transcript")
 	endif
 else
+	appendInfoLine: "No input"
 	goto FINISHED
 endif
 
@@ -139,6 +125,7 @@ for .f to size (recordingList$#)
 		
 		# Create output filename
 		outputFileName$ = replace_regex$(audioName$, "\.[^\.]+$", "." + output_file_type$, 1)
+
 		if index_regex(output_folder$, "\S")
 			fileName$ = replace_regex$(outputFileName$, "^.*[/\\]([^/\\]+)$", "\1", 0 )
 			outputFileName$ = replace_regex$(output_folder$ + "/" + fileName$, "//+", "/", 0)
